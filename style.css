@@ -1,0 +1,121 @@
+/* พื้นฐาน */
+body {
+    font-family: 'Sarabun', sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+}
+  
+.header {
+    background-color: #e65100; /* สีส้มเข้มแบบ ThaiPBS */
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+  
+.container {
+    max-width: 650px;
+    margin: 2rem auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+  
+h2 {
+    color: #e65100;
+    margin-bottom: 1rem;
+}
+
+.required::after {
+    content: " *";
+    color: red;
+}
+  
+  /* ฟอร์ม */
+form label {
+    display:inline-table;
+    margin-top: 1rem;
+    font-weight: bold;
+}
+  
+form input,  
+form select,
+form textarea {
+    width: 100%;
+    padding: 0.5rem;
+    margin-top: 0.3rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+  
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 0.3rem;
+}
+
+.radio label,
+.checkbox label{
+    font-weight: normal;
+}
+
+label[for="policestation"],
+label[for="police"],
+label[for="date"],
+label[for="phone"] {
+  font-weight: bold;
+}
+
+#disabilityDetail,
+#otherPlaceDetail,
+#report {
+    display: none;
+    margin-top: 10px;
+ }
+
+#disability:checked ~ #disabilityDetail,
+#other:checked ~ #otherPlaceDetail,
+#have:checked ~ #report{
+    display: block;
+}
+
+  /* ปุ่ม */
+.buttons {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+}
+  
+button {
+    background-color: #e65100;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+  
+button:hover {
+    background-color: #bf360c;
+}
+  
+  /* ปรับเลย์เอาท์ในมือถือ */
+@media (max-width: 600px) {
+    .buttons {
+      flex-direction: column;
+      gap: 1rem;
+    }
+  
+    button {
+      width: 100%;
+    }
+
+    .container {
+        max-width: 300px;
+    }
+}
