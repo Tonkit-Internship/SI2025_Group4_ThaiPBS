@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แจ้งข้อมูลคนหาย - หน้า 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Title</h1>
+  </header>
+
+  <main class="container">
+    <h2>แจ้งข้อมูลคนหาย</h2>
+
+    <form action="form2.html" method="get">
+      <label for="prefix">คำนำหน้า</label>
+      <select id="prefix" name="prefix">
+        <option>นาย</option>
+        <option>นาง</option>
+        <option>นางสาว</option>
+      </select>
+
+      <label for="fname">ชื่อ - สกุล</label>
+      <input type="text" id="fname" name="fullname" required>
+
+      <label for="nickname">ชื่อ - สกุล (เดิม)</label>
+      <input type="text" id="nickname" name="nickname">
+
+      <label for="birthdate">วัน/เดือน/ปีเกิด</label>
+      <input type="date" id="birthdate" name="birthdate" required>
+
+      <div class="buttons">
+        <button type="button" disabled>กลับ</button>
+        <button type="submit">ถัดไป</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
