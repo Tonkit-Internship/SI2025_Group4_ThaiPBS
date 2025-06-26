@@ -1,4 +1,3 @@
-/* พื้นฐาน */
 body {
     font-family: 'Sarabun', sans-serif;
     background-color: #f9f9f9;
@@ -7,9 +6,16 @@ body {
 }
   
 .header {
-    background-color: #e65100; /* สีส้มเข้มแบบ ThaiPBS */
+    background-color: #e65100;
     color: white;
-    padding: 1rem;
+    padding: 5px;
+    text-align: center;
+}
+
+.header2 {
+    background-color: #454545;
+    color: white;
+    padding: 5px;
     text-align: center;
 }
   
@@ -20,11 +26,6 @@ body {
     padding: 2rem;
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
-}
-  
-h2 {
-    color: #e65100;
-    margin-bottom: 1rem;
 }
 
 .required::after {
@@ -102,6 +103,14 @@ button {
   
 button:hover {
     background-color: #bf360c;
+}
+
+.btn-back {
+    background-color: #9e9e9e; 
+}
+  
+.btn-back:hover {
+    background-color: #616161;
 }
   
   /* ปรับเลย์เอาท์ในมือถือ */
