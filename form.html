@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แจ้งข้อมูลคนหาย</title>
+    <link rel="stylesheet" href="style.css">
+<style>
+    .step { display: none; }
+    .step.active { display: block; }
+</style>
+</head>
+
+<body>
+    <header class="header">
+        <h1>Title</h1>
+    </header>
+
+    <main class="container">
+        <form id="missingForm" onsubmit="handleSubmit(event)">
+        <h1>แจ้งข้อมูลคนหาย</h1>
+    <!-- Step 1 -->
+    <div class="step step1 active">
+        <label for="prefix" class="required">คำนำหน้า</label>
+        <select id="prefix" name="prefix">
+        <option>นาย</option>
+        <option>นาง</option>
+        <option>นางสาว</option>
+        </select>
+
+        <label for="fullname" class="required">ชื่อ - สกุล</label>
+        <input type="text" id="fullname" name="fullname" required>
+
+        <label for="oname">ชื่อ - สกุล (เดิม)</label> 
+        <input type="text" id="oname" name="originalname">
+
+        <label for="birthdate" class="required">วัน/เดือน/ปีเกิด</label>
+        <input type="date" id="birthdate" name="birthdate" required>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step step2">
+        <label class="required">เพศ</label>
+        <div class="radio">
+            <input type="radio" id="male" name="gender" value="ชาย" required>
+            <label for="male">ชาย</label>
+            <input type="radio" id="female" name="gender" value="หญิง">
+            <label for="female">หญิง</label>
+        </div>
+
+        <label for="disease">โรคประจำตัว</label>
+        <input type="text" id="disease" name="disease">
+
+        <label>อาการ</label>
+        <div class="checkbox">
+            <input type="checkbox" id="ืneurological" name="symptoms" value="อาการทางประสาท">
+            <label for="ืneurological">อาการทางประสาท</label><br>
+            <input type="checkbox" id="memory" name="symptoms" value="อาการหลงลืม">
+            <label for="memory">อาการหลงลืม</label><br>
+            <input type="checkbox" id="disability" name="symptoms" value="มีความพิการด้าน">
+            <label for="disability">มีความพิการด้าน</label>
+            <div id="disabilityDetail">
+                <label for="disabilityText" class="required"><strong>ระบุความพิการ</label>
+                <input type="text" id="disabilityText" name="disability_detail" placeholder="โปรดใส่ข้อมูล">
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step step3">
+        <h3>รูปพรรณสัณฐาน</h3>
+        <label for="skin">สีผิว</label>
+        <div class="radio">
+            <input type="radio" id="white" name="skin" value="ขาว">
+            <label for="white">ขาว</label><br>
+            <input type="radio" id="white-yellow" name="skin" value="ขาว-เหลือง">
+            <label for="white-yellow">ขาว-เหลือง</label><br>
+            <input type="radio" id="black" name="skin" value="ดำ">
+            <label for="black">ดำ</label><br>
+            <input type="radio" id="black-red" name="skin" value="ดำ-แดง">
+            <label for="black-red">ดำ-แดง</label>
+        </div>
+
+        <label for="height">ส่วนสูง</label>
+        <input type="number" id="height" name="height" min="50" max="300" placeholder="ระบุส่วนสูง (ซม.)">
+
+        <label for="weight">น้ำหนัก</label>
+        <input type="number" id="weight" name="weight" min="10" max="300" placeholder="ระบุส่วนสูง (กก.)">
+
+        <label for="additional">รายละเอียดอื่นๆ</label>
+        <textarea id="additional" name="additional" rows="4"></textarea>
+
+        <label for="photo">รูปภาพ</label>
+        <input type="file" id="photo" name="photo" accept="image/*">
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step step4">
+        <h3>จุดหายตัวไป</h3>
+        <label for="lastseen">สถานที่สุดท้ายที่พบเห็น</label>
+        <div class="radio">
+            <input type="radio" id="home" name="place" value="บ้าน">
+            <label for="home">บ้าน</label><br>
+            <input type="radio" id="office" name="place" value="ที่ทำงาน">
+            <label for="office">ที่ทำงาน</label><br>
+            <input type="radio" id="travel" name="place" value="ระหว่างการเดินทาง">
+            <label for="travel">ระหว่างการเดินทาง</label><br>
+            <input type="radio" id="other" name="place" value="สถานที่อื่นๆ (ระบุ)">
+            <label for="other">สถานที่อื่นๆ (ระบุ)</label>
+            <div id="otherPlaceDetail">
+                <input type="text" id="otherPlaceText" name="place" placeholder="โปรดใส่ข้อมูล (เช่น บนรถ, ร้านค้า)">
+            </div>
+        </div>
+
+        <label for="reason">สาเหตุที่หายหายตัวไป</label>
+        <div class="radio">
+            <input type="radio" id="quarreling" name="cause" value="มีปากเสียง/ทะเลาะวิวาท">
+            <label for="quarreling">มีปากเสียง/ทะเลาะวิวาท</label><br>
+            <input type="radio" id="lured" name="cause" value="ถูกล่อลวง">
+            <label for="lured">ถูกล่อลวง</label><br>
+            <input type="radio" id="symptoms" name="cause" value="อาการหลงลืม/อาการทางประสาท">
+            <label for="symptoms">หายโดยอาการหลงลืม/อาการทางประสาท</label><br>
+            <input type="radio" id="kidnapped" name="cause" value="พลัดหลง/ถูกลักพาตัว">
+            <label for="kidnapped">พลัดหลง/ถูกลักพาตัว</label><br>
+            <input type="radio" id="lost" name="cause" value="หายโดยสมัครใจ">
+            <label for="lost">หายโดยสมัครใจ</label><br>
+            <input type="radio" id="unknown" name="cause" value="ไม่ทราบสาเหตุ">
+            <label for="unknown">ไม่ทราบสาเหตุ</label>
+        </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step step5">
+        <label for="missingdate">วัน/เวลาที่หาย</label>
+        <input type="datetime-local" id="missingdate" name="missingdate">
+
+        <label for="location">ตำแหน่งสุดท้ายที่ทราบ (Google Maps Link)</label>
+        <input type="url" id="location" name="location">
+    </div>
+
+    <!-- Step 6 -->
+    <div class="step step6">
+        <h3>รายละเอียดผู้แจ้ง</h3>
+        <label for="fullname" class="required">ชื่อ - สกุล</label>
+        <input type="text" id="fullname" name="fullname" required>
+
+        <label for="phone" class="required">หมายเลขโทรศัพท์</label>
+        <input type="number" id="phone" name="phone" required>
+
+        <label for="email" class="required">อีเมล</label>
+        <input type="email" id="email" name="email" required>
+
+        <h3>รายละเอียดการแจ้งความ</h3>
+        <label class="required">สำเนาใบแจ้งความ</label>
+        <div class="radio">
+            <input type="radio" id="have" name="check" value="มี">
+            <label for="have">มี</label><br>
+            <input type="radio" id="nothave" name="check" value="ไม่มี">
+            <label for="nothave">ไม่มี</label>
+            <div id="report">
+                <label for="policestation" class="required">ชื่อสถานีตำรวจ</label>
+                <input type="text" id="policestation" name="policestation" required>
+    
+                <label for="police" class="required">เจ้าหน้าที่รับเรื่อง</label>
+                <input type="number" id="police" name="police" required>
+
+                <label for="date" class="required">วันที่แจ้งความ</label>
+                <input type="date" id="date" name="date" required>
+
+                <label for="phone" class="required">หมายเลขโทรศัพท์</label>
+                <input type="number" id="phone" name="phone" required>
+            </div>
+        </div>
+    </div>
+
+    <!-- ปุ่มนำทาง -->
+    <div class="buttons">
+        <button type="button" onclick="prevStep()">กลับ</button>
+        <button type="button" onclick="nextStep()">ถัดไป</button>
+        <button type="submit" style="display:none">ส่งข้อมูล</button>
+    </div>
+
+    </form>
+  </main>
+</body>
+</html>
