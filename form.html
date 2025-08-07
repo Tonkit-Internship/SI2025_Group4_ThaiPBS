@@ -21,9 +21,26 @@
 
     <main class="container">
         <form id="missingForm" onsubmit="handleSubmit(event)">
-        <h1>แจ้งข้อมูลคนหาย</h1>
+ 
+
+    <h1>แจ้งข้อมูลคนหาย</h1>
+
     <!-- Step 1 -->
     <div class="step step1 active">
+        <h3>รายละเอียดผู้แจ้ง</h3>
+        <label for="fullname" class="required">ชื่อ - สกุล</label>
+        <input type="text" id="fullname" name="fullname" required>
+
+        <label for="phone" class="required">หมายเลขโทรศัพท์</label>
+        <input type="number" id="phone" name="phone" required>
+
+        <label for="email" class="required">อีเมล</label>
+        <input type="email" id="email" name="email" required>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step step2">
+        <h3>รายละเอียดคนหาย</h3>
         <label for="prefix" class="required">คำนำหน้า</label>
         <select id="prefix" name="prefix">
         <option>นาย</option>
@@ -39,10 +56,8 @@
 
         <label for="birthdate" class="required">วัน/เดือน/ปีเกิด</label>
         <input type="date" id="birthdate" name="birthdate" required>
-    </div>
 
-    <!-- Step 2 -->
-    <div class="step step2">
+        
         <label class="required">เพศ</label>
         <div class="radio">
             <input type="radio" id="male" name="gender" value="ชาย" required>
@@ -51,6 +66,10 @@
             <label for="female">หญิง</label>
         </div>
 
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step step3">
         <label for="disease">โรคประจำตัว</label>
         <input type="text" id="disease" name="disease">
 
@@ -69,8 +88,8 @@
         </div>
     </div>
 
-    <!-- Step 3 -->
-    <div class="step step3">
+    <!-- Step 4 -->
+    <div class="step step4">
         <h3>รูปพรรณสัณฐาน</h3>
         <label for="skin">สีผิว</label>
         <div class="radio">
@@ -97,8 +116,8 @@
         <input type="file" id="photo" name="photo" accept="image/*">
     </div>
 
-    <!-- Step 4 -->
-    <div class="step step4">
+    <!-- Step 5 -->
+    <div class="step step5">
         <h3>จุดหายตัวไป</h3>
         <label for="lastseen">สถานที่สุดท้ายที่พบเห็น</label>
         <div class="radio">
@@ -113,7 +132,7 @@
             <div id="otherPlaceDetail">
                 <input type="text" id="otherPlaceText" name="place" placeholder="โปรดใส่ข้อมูล (เช่น บนรถ, ร้านค้า)">
             </div>
-        </div>
+        </div><br>
 
         <label for="reason">สาเหตุที่หายหายตัวไป</label>
         <div class="radio">
@@ -129,30 +148,17 @@
             <label for="lost">หายโดยสมัครใจ</label><br>
             <input type="radio" id="unknown" name="cause" value="ไม่ทราบสาเหตุ">
             <label for="unknown">ไม่ทราบสาเหตุ</label>
-        </div>
-    </div>
+        </div><br>
 
-    <!-- Step 5 -->
-    <div class="step step5">
         <label for="missingdate">วัน/เวลาที่หาย</label>
-        <input type="datetime-local" id="missingdate" name="missingdate">
+        <input type="datetime-local" id="missingdate" name="missingdate"><br>
 
         <label for="location">ตำแหน่งสุดท้ายที่ทราบ (Google Maps Link)</label>
-        <input type="url" id="location" name="location">
+        <input type="url" id="location" name="location"><br>
     </div>
 
     <!-- Step 6 -->
     <div class="step step6">
-        <h3>รายละเอียดผู้แจ้ง</h3>
-        <label for="fullname" class="required">ชื่อ - สกุล</label>
-        <input type="text" id="fullname" name="fullname" required>
-
-        <label for="phone" class="required">หมายเลขโทรศัพท์</label>
-        <input type="number" id="phone" name="phone" required>
-
-        <label for="email" class="required">อีเมล</label>
-        <input type="email" id="email" name="email" required>
-
         <h3>รายละเอียดการแจ้งความ</h3>
         <label class="required">สำเนาใบแจ้งความ</label>
         <div class="radio">
@@ -172,6 +178,9 @@
 
                 <label for="phone" class="required">หมายเลขโทรศัพท์</label>
                 <input type="number" id="phone" name="phone" required>
+
+                <label for="photo" class="required">รูปภาพสำเนาใบแจ้งความ</label>
+                <input type="file" id="photo" name="reportphoto" accept="image/*" required>
             </div>
         </div>
     </div>
